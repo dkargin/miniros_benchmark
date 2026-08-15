@@ -2,9 +2,11 @@ cmake_minimum_required(VERSION 3.0.2)
 project(miniros_benchmark)
 set(CMAKE_CXX_STANDARD 17)
 
-find_package(catkin REQUIRED COMPONENTS roscpp)
+# Make sure miniros does not go into calkin, or several libraries can be be mixed in unexpected way.
+find_package(catkin REQUIRED COMPONENTS roscpp sensor_msgs)
 
 find_package(miniros REQUIRED)
+
 ###################################
 ## catkin specific configuration ##
 ###################################
@@ -33,6 +35,19 @@ target_link_libraries(talker_miniros roscxx)
 add_executable(talker_ros1 talker_ros1.cpp)
 target_link_libraries(talker_ros1 ${catkin_LIBRARIES})
 
+add_executable(screamer_miniros screamer_miniros.cpp)
+target_link_libraries(screamer_miniros roscxx)
+
+add_executable(screamer_ros1 screamer_ros1.cpp)
+target_link_libraries(screamer_ros1 ${catkin_LIBRARIES})
+
+add_executable(hot_imu_miniros hot_imu_miniros.cpp)
+target_link_libraries(hot_imu_miniros roscxx)
+
+add_executable(hot_imu_ros1 hot_imu_ros1.cpp)
+target_link_libraries(hot_imu_ros1 ${catkin_LIBRARIES})
+
+
 
 #############
 ## Install ##
@@ -44,7 +59,7 @@ target_link_libraries(talker_ros1 ${catkin_LIBRARIES})
 
 # Mark libraries for installation
 # See http://docs.ros.org/melodic/api/catkin/html/howto/format1/building_libraries.html
-install(TARGETS talker_miniros talker_ros1
+install(TARGETS talker_miniros talker_ros1 screamer_miniros screamer_ros1 hot_imu_miniros hot_imu_ros1
    ARCHIVE DESTINATION ${CATKIN_PACKAGE_LIB_DESTINATION}
    LIBRARY DESTINATION ${CATKIN_PACKAGE_LIB_DESTINATION}
    RUNTIME DESTINATION ${CATKIN_GLOBAL_BIN_DESTINATION}
