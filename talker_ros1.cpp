@@ -4,6 +4,7 @@
  */
 #include <chrono>
 
+#define BOOST_BIND_GLOBAL_PLACEHOLDERS
 #include "ros/ros.h"
 
 /// Messages for miniros have .hxx file extension to make them distinguishable from original ROS messages.

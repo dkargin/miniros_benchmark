@@ -1,6 +1,7 @@
 #include <chrono>
 #include <sstream>
 
+#define BOOST_BIND_GLOBAL_PLACEHOLDERS
 #include "ros/ros.h"
 #include "std_msgs/String.h"
 

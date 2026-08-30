@@ -1,5 +1,6 @@
 #include <random>
 
+#define BOOST_BIND_GLOBAL_PLACEHOLDERS
 #include "ros/ros.h"
 #include "sensor_msgs/Imu.h"
 
