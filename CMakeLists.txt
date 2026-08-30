@@ -47,6 +47,12 @@ target_link_libraries(hot_imu_miniros roscxx)
 add_executable(hot_imu_ros1 hot_imu_ros1.cpp)
 target_link_libraries(hot_imu_ros1 ${catkin_LIBRARIES})
 
+add_executable(imu_hz_miniros imu_hz_miniros.cpp)
+target_link_libraries(imu_hz_miniros roscxx)
+
+add_executable(imu_hz_ros1 imu_hz_ros1.cpp)
+target_link_libraries(imu_hz_ros1 ${catkin_LIBRARIES})
+
 
 
 #############
@@ -59,7 +65,7 @@ target_link_libraries(hot_imu_ros1 ${catkin_LIBRARIES})
 
 # Mark libraries for installation
 # See http://docs.ros.org/melodic/api/catkin/html/howto/format1/building_libraries.html
-install(TARGETS talker_miniros talker_ros1 screamer_miniros screamer_ros1 hot_imu_miniros hot_imu_ros1
+install(TARGETS talker_miniros talker_ros1 screamer_miniros screamer_ros1 hot_imu_miniros hot_imu_ros1 imu_hz_miniros imu_hz_ros1
    ARCHIVE DESTINATION ${CATKIN_PACKAGE_LIB_DESTINATION}
    LIBRARY DESTINATION ${CATKIN_PACKAGE_LIB_DESTINATION}
    RUNTIME DESTINATION ${CATKIN_GLOBAL_BIN_DESTINATION}

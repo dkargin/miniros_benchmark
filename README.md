@@ -13,6 +13,8 @@ This benchmark measures time to set up and register node.
  - **screamer_ros1.cpp** - bencmark which sends messages on maximum rate. Used to test bottlenecks in high-rate publishing.
  - **hot_imu_miniros.cpp** - same as screamer, but publishes `sensor_msgs/Imu` with random payload (valid header).
  - **hot_imu_ros1.cpp** - ROS1 counterpart of `hot_imu_miniros`.
+ - **imu_hz_miniros.cpp** - MiniROS subscriber on `imu`; prints packets/s over a sliding window (~2 s or 100k samples).
+ - **imu_hz_ros1.cpp** - ROS1 counterpart of `imu_hz_miniros`.
 
 
 Results with master hosted on a local machine. 
